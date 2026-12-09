@@ -1,6 +1,7 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { ResultadoComponent } from './resultado.component';
+import {ResultadoComponent} from './resultado.component';
+import {provideTranslateService} from "@ngx-translate/core";
 
 describe('ResultadoComponent', () => {
   let component: ResultadoComponent;
@@ -8,9 +9,10 @@ describe('ResultadoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [ResultadoComponent]
-})
-    .compileComponents();
+      imports: [ResultadoComponent],
+      providers: [provideTranslateService({fallbackLang: 'es'})]
+    })
+      .compileComponents();
   });
 
   beforeEach(() => {

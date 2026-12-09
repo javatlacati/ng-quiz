@@ -1,6 +1,7 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { QuizQuestionFormComponent } from './quiz-question-form.component';
+import {QuizQuestionFormComponent} from './quiz-question-form.component';
+import {provideTranslateService} from "@ngx-translate/core";
 
 describe('QuizQuestionFormComponent', () => {
   let component: QuizQuestionFormComponent;
@@ -8,9 +9,10 @@ describe('QuizQuestionFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [QuizQuestionFormComponent]
-})
-    .compileComponents();
+      imports: [QuizQuestionFormComponent],
+      providers: [provideTranslateService({fallbackLang: 'es'})]
+    })
+      .compileComponents();
   });
 
   beforeEach(() => {

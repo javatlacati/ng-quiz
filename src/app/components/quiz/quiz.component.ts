@@ -121,7 +121,7 @@ export class QuizComponent implements OnInit {
     this.currentQuestionAlv.set(this.questionsData()[this.currentQuestionIndex()]);
 
     // Update form values based on the new question's saved answer
-    let subtype = this.currentQuestionAlv().constructor.name;
+    let subtype = this.currentQuestionAlv()?.constructor?.name;
 
     switch (subtype) {
       case 'FillBlankQuestion':

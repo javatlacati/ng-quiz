@@ -1,6 +1,7 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { QuizComponent } from './quiz.component';
+import {QuizComponent} from './quiz.component';
+import {provideTranslateService} from "@ngx-translate/core";
 
 describe('QuizComponent', () => {
   let component: QuizComponent;
@@ -8,9 +9,10 @@ describe('QuizComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [QuizComponent]
-})
-    .compileComponents();
+      imports: [QuizComponent],
+      providers: [provideTranslateService({fallbackLang: 'es'})]
+    })
+      .compileComponents();
   });
 
   beforeEach(() => {

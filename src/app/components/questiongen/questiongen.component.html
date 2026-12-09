@@ -13,12 +13,12 @@
       <hr>
       Enunciado:
       <mat-form-field>
-        <textarea matInput [formField]="formQuestionGeneration.questionText"
+        <textarea id="txtEnunciado" matInput [formField]="formQuestionGeneration.questionText"
                   [placeholder]="translateService.instant('questiongen.statement')"></textarea>
       </mat-form-field>
-      Categoria:
+      Categoría:
       <mat-form-field>
-        <textarea matInput [formField]="formQuestionGeneration.category"
+        <textarea id="txtCategoria" matInput [formField]="formQuestionGeneration.category"
                   [placeholder]="translateService.instant('questiongen.category')"></textarea>
       </mat-form-field>
       {{ 'questiongen.difficulty'|translate }}
@@ -34,7 +34,7 @@
       </mat-form-field>
       {{ 'questiongen.explaination'|translate }}
       <mat-form-field>
-        <textarea matInput [formField]="formQuestionGeneration.explanation"
+        <textarea id="txtExplicacion" matInput [formField]="formQuestionGeneration.explanation"
                   [placeholder]="translateService.instant('questiongen.writeexplanation')"></textarea>
       </mat-form-field>
       <mat-checkbox [formField]="formQuestionGeneration.vetted">
@@ -44,7 +44,7 @@
         <div>
           {{ 'questiongen.answer'|translate }}
           <mat-form-field appearance="fill">
-            <textarea matInput [formField]="formQuestionGeneration.answer"
+            <textarea id="txtRespuesta" matInput [formField]="formQuestionGeneration.answer"
                       [placeholder]="translateService.instant('questiongen.answersinorder')"></textarea>
           </mat-form-field>
           <hr>
@@ -86,7 +86,7 @@
         <div>
           {{ 'questiongen.indexofanswer'|translate }}
           <mat-form-field>
-            <input type="number" matInput inputmode="numeric" [formField]="formQuestionGeneration.correctChoiceIdx"
+            <input id="indiceCorrecta" type="number" matInput inputmode="numeric" [formField]="formQuestionGeneration.correctChoiceIdx"
                    placeholder="answer index"/>
           </mat-form-field>
           {{ 'questiongen.addanswerchoice'|translate }}
