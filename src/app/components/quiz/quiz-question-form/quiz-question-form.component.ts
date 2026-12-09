@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy, input, inject} from '@angular/core';
+import {Component, input, inject} from '@angular/core';
 import {ReactiveFormsModule} from "@angular/forms";
 import Question from "../../../model/Question";
 import {MatSelect, MatOption} from "@angular/material/select";
@@ -14,37 +14,30 @@ import {TranslatePipe, TranslateService} from "@ngx-translate/core";
   styleUrls: ['./quiz-question-form.component.scss'],
   imports: [ReactiveFormsModule, MatSelect, MatOption, MatInput, MatFormField, FormRoot, FormField, TranslatePipe]
 })
-export class QuizQuestionFormComponent implements OnInit {
+export class QuizQuestionFormComponent {
 
-  @Input()
-  formRoot!: FieldTree<{
+  formRoot = input.required<FieldTree<{
     multipleChoiceCtrl: string;
     multipleAnswerCtrl: string[];
     exampleCtrl: string;
     fillBlankCtrl: string;
-  }, string | number, "writable">;
+  }, string | number, "writable">>();
 
   currentQuestionAlv = input<Question>(new FillBlankQuestion("Yes"));
 
-  @Input()
-  mulAnswerSelectionChanged!: (event: any) => void;
+  mulAnswerSelectionChanged = input<(event: any) => void>();
 
-  currentQuestionOptions = input<{ label: string; value: number }[]>([]);
+  currentQuestionOptions = input<{ label: string; value: string }[]>([]);
 
-  @Input()
-  completedQuiz: boolean = false;
+  completedQuiz = input<boolean>(false);
 
   public translateService = inject(TranslateService);
 
   constructor() {
   }
 
-  ngOnInit(): void {
-  }
-
   unescape(label: string): string {
     return new DOMParser().parseFromString(label, 'text/html').documentElement.textContent || '';
   }
-
 
 }

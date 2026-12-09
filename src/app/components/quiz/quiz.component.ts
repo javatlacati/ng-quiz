@@ -38,13 +38,12 @@ export class QuizComponent implements OnInit {
     exampleCtrl: string;
     fillBlankCtrl: string;
   }, string | number, "writable"> = form(this.modelQuiz)
-  //currentQuestionOptions = signal<{ label: string; value: number }[]>([]) this should be a computed signal
   currentQuestionOptions = computed(() => {
     if (this.currentQuestionAlv() instanceof MultipleChoiceQuestion || this.currentQuestionAlv() instanceof MultipleAnswerQuestion || this.currentQuestionAlv() instanceof OneExampleQuestion) {
       let choices: string[] = (this.currentQuestionAlv() as MultipleChoiceQuestion).choices;
       return choices.map((choice, idx) => {
         return {
-          value: idx,
+          value: idx+"",
           label: choice
         }
       })
@@ -122,6 +121,7 @@ export class QuizComponent implements OnInit {
 
     // Update form values based on the new question's saved answer
     let subtype = this.currentQuestionAlv()?.constructor?.name;
+    console.log("Current question:",JSON.stringify(this.currentQuestionAlv()))
 
     switch (subtype) {
       case 'FillBlankQuestion':

@@ -1,35 +1,36 @@
-<form [formRoot]="formRoot">
+<form [formRoot]="formRoot()">
   @switch (currentQuestionAlv().constructor.name) {
     @case ('MultipleChoiceQuestion') {
       <!--          (selectionChange)="createItems($event)" [(value)]="laPreguntaActual.userAnswer"-->
-      <mat-select [formField]="formRoot.multipleChoiceCtrl" (valueChange)="mulAnswerSelectionChanged($event)">
+      <mat-select [formField]="formRoot().multipleChoiceCtrl" (valueChange)="mulAnswerSelectionChanged()?.($event)">
         @for (choice of currentQuestionOptions(); track choice.label) {
           <mat-option
             [value]="choice.value"><span [textContent]="unescape(choice.label)"></span></mat-option>
         }
       </mat-select>
+      <p> Selected answer: {{formRoot().multipleChoiceCtrl().value()}} </p>
     }
     @case ('OneExampleQuestion') {
-      <textarea matInput [formField]="formRoot.exampleCtrl"
+      <textarea matInput [formField]="formRoot().exampleCtrl"
                 [placeholder]="translateService.instant('quiz.writeExample')"
-                (input)="mulAnswerSelectionChanged($event)"
+                (input)="mulAnswerSelectionChanged()?.($event)"
       ></textarea>
     }
     @case ('MultipleAnswerQuestion') {
-      <mat-select [formField]="formRoot.multipleAnswerCtrl" multiple (valueChange)="mulAnswerSelectionChanged($event)">
+      <mat-select [formField]="formRoot().multipleAnswerCtrl" multiple (valueChange)="mulAnswerSelectionChanged()?.($event)">
         @for (choice of currentQuestionOptions(); track choice.label) {
           <mat-option
             [value]="choice.value"><span [textContent]="unescape(choice.label)"></span></mat-option>
         }
       </mat-select>
       <br/>
-      {{ 'quiz.selected'|translate }} {{ formRoot.multipleAnswerCtrl().controlValue() }}
+      {{ 'quiz.selected'|translate }} {{ formRoot().multipleAnswerCtrl().controlValue() }}
     }
     @case ('FillBlankQuestion') {
       <mat-form-field appearance="fill">
-          <textarea matInput [formField]="formRoot.fillBlankCtrl"
+          <textarea matInput [formField]="formRoot().fillBlankCtrl"
                     [placeholder]="translateService.instant('quiz.writeAnswersInOrder')"
-                    (input)="mulAnswerSelectionChanged($event)"></textarea>
+                    (input)="mulAnswerSelectionChanged()?.($event)"></textarea>
       </mat-form-field>
     }
     @default {
