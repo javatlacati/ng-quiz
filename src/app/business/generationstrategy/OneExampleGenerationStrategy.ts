@@ -2,6 +2,7 @@ import {QuestionGenerationStrategy} from "./QuestionGenerationStrategy";
 import {OneExampleQuestion} from "../../model/OneExampleQuestion";
 import Question from "../../model/Question";
 import {QuestionFormModel} from "../../components/questiongen/questiongen.component";
+import defaultToBlankAndTrim from "../../util/utils";
 
 export class OneExampleGenerationStrategy implements QuestionGenerationStrategy {
   questionTypeAbreviation = 'OE';
@@ -27,7 +28,7 @@ export class OneExampleGenerationStrategy implements QuestionGenerationStrategy 
     const question = new OneExampleQuestion(questionGenerationModel.vetted ? 'v' : 'n')
     question.text = questionGenerationModel.questionText;
     question.answer = questionGenerationModel.answer;
-    question.category = questionGenerationModel.category;
+    question.category = defaultToBlankAndTrim(questionGenerationModel.category);
     question.explanation = questionGenerationModel.explanation;
     question.choices = questionGenerationModel.choices;
     return question;

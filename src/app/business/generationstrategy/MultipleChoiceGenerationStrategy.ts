@@ -2,6 +2,7 @@ import {QuestionGenerationStrategy} from "./QuestionGenerationStrategy";
 import MultipleChoiceQuestion from "../../model/MultipleChoiceQuestion";
 import Question from "../../model/Question";
 import {QuestionFormModel} from "../../components/questiongen/questiongen.component";
+import defaultToBlankAndTrim from "../../util/utils";
 
 export class MultipleChoiceGenerationStrategy implements QuestionGenerationStrategy {
   questionTypeAbreviation = 'MC';
@@ -28,7 +29,7 @@ export class MultipleChoiceGenerationStrategy implements QuestionGenerationStrat
     question.text = questionGenerationModel.questionText;
     question.answer = questionGenerationModel.answer;
     question.vettedOrTrial = questionGenerationModel.vetted
-    question.category = questionGenerationModel.category;
+    question.category = defaultToBlankAndTrim(questionGenerationModel.category);
     question.explanation = questionGenerationModel.explanation;
     question.choices = questionGenerationModel.choices;
     return question;

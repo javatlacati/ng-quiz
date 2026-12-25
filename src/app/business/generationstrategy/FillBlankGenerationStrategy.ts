@@ -2,6 +2,7 @@ import {QuestionGenerationStrategy} from "./QuestionGenerationStrategy";
 import FillBlankQuestion from "../../model/FillBlankQuestion";
 import Question from "../../model/Question";
 import {QuestionFormModel} from "../../components/questiongen/questiongen.component";
+import defaultToBlankAndTrim from "../../util/utils";
 
 export class FillBlankGenerationStrategy implements QuestionGenerationStrategy {
   questionTypeAbreviation = 'FB';
@@ -27,7 +28,7 @@ export class FillBlankGenerationStrategy implements QuestionGenerationStrategy {
     let question = new FillBlankQuestion(questionGenerationModel.vetted ? 'v' : 'n')
     question.text = questionGenerationModel.questionText;
     question.answer = questionGenerationModel.answer;
-    question.category = questionGenerationModel.category;
+    question.category = defaultToBlankAndTrim(questionGenerationModel.category);
     question.explanation = questionGenerationModel.explanation;
     return question;
   }
