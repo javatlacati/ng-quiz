@@ -17,8 +17,7 @@
     {{ 'resultado.respondidas'|translate }} {{totalIncorrectTrial()}} {{ 'resultado.sinContarParaCalificacion'|translate }}<br>
     <div class="text-center">
       <button mat-button (click)="goToFeedback()" [disabled]="totalIncorrect() === 0">{{ 'resultado.revisarPreguntasFallidas'|translate }}</button>
-      <!--    TODO liga al home-->
-      <!--    &nbsp;<router-link to="/">Home page</router-link>-->
+      <button mat-button (click)="goToHome()">Home page</button>
     </div>
   </mat-card-content>
 </mat-card>

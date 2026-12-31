@@ -1,4 +1,5 @@
 import Difficulty from "./Difficulty";
+import FillBlankQuestion from "./FillBlankQuestion";
 
 export default abstract class Question {
   public static VETTED = "vetted";
@@ -113,11 +114,12 @@ export default abstract class Question {
 
   checkQuestion(): number {
     if (this._userAnswer != '') {
-      // if (this instanceof FillBlankQuestion) {
-      //     if (this._userAnswer.toUpperCase() === this._answer) {
-      //         return 1.0;
-      //     }
-      // } else {
+      if (this instanceof FillBlankQuestion) {
+          if (this._userAnswer.toUpperCase() === this._answer) {
+              return 1.0;
+          }
+      }
+      // else {
       if (this._userAnswer === this._answer) {
         return 1.0;
       }

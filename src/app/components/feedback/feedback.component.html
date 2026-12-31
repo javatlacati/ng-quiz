@@ -9,6 +9,8 @@
         <div>
           {{ 'feedback.youAnswered'|translate }} <span [innerHTML]="showAnswer(laPreguntaActual().userAnswer)"></span>
         </div>
+      } @else {
+        {{ 'feedback.youAnswered'|translate }} <span [innerHTML]="laPreguntaActual().userAnswer"></span>
       }
       <br>
       {{ 'feedback.correctAnswerWas'|translate }} <span [innerHTML]="showAnswer(laPreguntaActual().answer)"></span>

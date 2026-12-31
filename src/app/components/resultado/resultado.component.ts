@@ -165,4 +165,8 @@ export class ResultadoComponent {
   }
 
 
+  protected goToHome() {
+    this.questionSubscription.updateSharedQuestions([]);
+    this.router.navigate(['/'])
+  }
 }
