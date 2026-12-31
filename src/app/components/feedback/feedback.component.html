@@ -1,26 +1,26 @@
 <ng-container>
   <mat-card appearance="outlined">
     <mat-card-content>
-      <div class="overline mb-4">{{laPreguntaActual.category}}
-        <small>({{laPreguntaActual.constructor.name}})</small>
-        <div [innerHTML]="laPreguntaActual.display()"></div>
+      <div class="overline mb-4">{{ laPreguntaActual().category }}
+        <small>({{ laPreguntaActual.constructor.name }})</small>
+        <div [innerHTML]="laPreguntaActual().display()"></div>
       </div>
-      @if ('MultipleChoiceQuestion'===laPreguntaActual.constructor.name || 'MultipleAnswerQuestion'===laPreguntaActual.constructor.name) {
+      @if ('MultipleChoiceQuestion' === laPreguntaActual().constructor.name || 'MultipleAnswerQuestion' === laPreguntaActual().constructor.name) {
         <div>
-          {{ 'feedback.youAnswered'|translate }} <span [innerHTML]="showAnswer(laPreguntaActual.userAnswer)"></span>
+          {{ 'feedback.youAnswered'|translate }} <span [innerHTML]="showAnswer(laPreguntaActual().userAnswer)"></span>
         </div>
       }
       <br>
-        {{ 'feedback.correctAnswerWas'|translate }} <span [innerHTML]="showAnswer(laPreguntaActual.answer)"></span>
-        @if (laPreguntaActual.explanation) {
-          <span><br>{{ 'feedback.explanation'|translate }}<br>{{laPreguntaActual.explanation}}</span>
-        }
-      </mat-card-content>
-      <mat-card-actions>
-        <mat-paginator [length]="questionsData.length"
-          [pageSize]="1"
-          (page)="handleQuestionChange($event)"
-        aria-label="Select question"></mat-paginator>
-      </mat-card-actions>
-    </mat-card>
-  </ng-container>
+      {{ 'feedback.correctAnswerWas'|translate }} <span [innerHTML]="showAnswer(laPreguntaActual().answer)"></span>
+      @if (laPreguntaActual().explanation) {
+        <span><br>{{ 'feedback.explanation'|translate }}<br>{{ laPreguntaActual().explanation }}</span>
+      }
+    </mat-card-content>
+    <mat-card-actions>
+      <mat-paginator [length]="questionsData().length"
+                     [pageSize]="1"
+                     (page)="handleQuestionChange($event)"
+                     aria-label="Select question"></mat-paginator>
+    </mat-card-actions>
+  </mat-card>
+</ng-container>

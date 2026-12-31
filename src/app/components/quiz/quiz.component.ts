@@ -56,22 +56,13 @@ export class QuizComponent implements OnInit {
   completedQuiz = computed(() => this.questionsData().every((aQuestion) => aQuestion.userAnswer != ''));
   private router = inject(Router);
 
-  constructor(
-    //   private activatedroute: ActivatedRoute,
-  ) {
-    effect(() => {
-      console.log("loading shared questions " + JSON.stringify(this.questionSubscription.currentSharedQuestions()))
-      if (this.questionSubscription.currentSharedQuestions().length === 0) {
-        this.router.navigate(['/']);
-      }
-    })
-  }
-
-
   ngOnInit(): void {
     if (this.questionsData().length > 0) {
       this.currentQuestionAlv.set(this.questionsData()[0]);
     }
+    // else{
+    //   this.router.navigate(['/']);
+    // }
     this.handleQuestionPaginatorChange();
   }
 
@@ -100,7 +91,7 @@ export class QuizComponent implements OnInit {
         console.log('Set userAnswer to:', event);
         break;
       case 'FillBlankQuestion':
-        question.userAnswer = question.userAnswer + (event?.target as HTMLTextAreaElement).value;
+        question.userAnswer = (event?.target as HTMLTextAreaElement).value;
         //question.userAnswer = formValues.fillBlankCtrl;
         console.log('Set userAnswer to:', question.userAnswer);
         break;

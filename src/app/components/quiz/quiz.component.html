@@ -7,6 +7,7 @@
                               [currentQuestionOptions]="currentQuestionOptions()"
       >
         @if (this.questionsData().length === (this.currentQuestionIndex() + 1 || 0)) {
+          <br />
           <button id="goToResultsButton" [disabled]="!completedQuiz()"
                   (click)="goToResults()">{{ 'quiz.goToResults'|translate }}
           </button>
