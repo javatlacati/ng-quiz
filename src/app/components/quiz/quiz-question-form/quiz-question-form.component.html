@@ -7,7 +7,9 @@
             [value]="choice.value"><span [textContent]="unescape(choice.label)"></span></mat-option>
         }
       </mat-select>
-      <p> Selected answer: {{formRoot().multipleChoiceCtrl().value()}} </p>
+      @if (debug()){
+        <p> Selected answer: {{formRoot().multipleChoiceCtrl().value()}} </p>
+      }
     }
     @case ('OneExampleQuestion') {
       <textarea matInput [formField]="formRoot().exampleCtrl"
@@ -22,8 +24,10 @@
             [value]="choice.value"><span [textContent]="unescape(choice.label)"></span></mat-option>
         }
       </mat-select>
-      <br/>
-      {{ 'quiz.selected'|translate }} {{ formRoot().multipleAnswerCtrl().controlValue() }}
+      @if (debug()){
+        <br/>
+        {{ 'quiz.selected'|translate }} {{ formRoot().multipleAnswerCtrl().controlValue() }}
+      }
     }
     @case ('FillBlankQuestion') {
       <mat-form-field appearance="fill">

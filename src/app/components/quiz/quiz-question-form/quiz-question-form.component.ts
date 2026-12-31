@@ -31,6 +31,8 @@ export class QuizQuestionFormComponent {
 
   completedQuiz = input<boolean>(false);
 
+  debug = input(false);
+
   public translateService = inject(TranslateService);
 
   constructor() {

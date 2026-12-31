@@ -23,6 +23,7 @@ export class QuizComponent implements OnInit {
 
   currentQuestionIndex = signal(1)
   currentQuestionAlv = signal<Question>(new FillBlankQuestion("Yes"));
+  debug=signal(false)
 
   modelQuiz = signal({
     multipleChoiceCtrl: '',

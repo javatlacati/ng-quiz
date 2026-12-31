@@ -4,7 +4,7 @@
       <app-quiz-question-header [currentQuestionAlv]="currentQuestionAlv()"></app-quiz-question-header>
       <app-quiz-question-form [formRoot]="quizForm" [currentQuestionAlv]="currentQuestionAlv()"
                               [onValueChange]="(event) => onFormChange(event)"
-                              [currentQuestionOptions]="currentQuestionOptions()"
+                              [currentQuestionOptions]="currentQuestionOptions()" [debug]="debug()"
       >
         @if (this.questionsData().length === (this.currentQuestionIndex() + 1 || 0)) {
           <br />
@@ -21,12 +21,14 @@
     </mat-card>
     <mat-card style="padding: 2em" appearance="filled">
       {{ 'quiz.page'|translate }} {{ currentQuestionIndex() }} {{ 'quiz.of'|translate }} {{ questionsData().length }}
-      <br />
-      <br />
-      {{ 'quiz.currentQuestion'|translate }} {{ JSON.stringify(currentQuestionAlv()) }}
-      <br />
-      <br />
-      Todas las preguntas: {{ JSON.stringify(questionsData(),null,4) }}
+      @if (debug()) {
+        <br />
+        <br />
+        {{ 'quiz.currentQuestion'|translate }} {{ JSON.stringify(currentQuestionAlv()) }}
+        <br />
+        <br />
+        Todas las preguntas: {{ JSON.stringify(questionsData(),null,4) }}
+      }
     </mat-card>
   </ng-container>
 </div>
