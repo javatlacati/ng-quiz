@@ -25,7 +25,7 @@ export class QuizQuestionFormComponent {
 
   currentQuestionAlv = input<Question>(new FillBlankQuestion("Yes"));
 
-  mulAnswerSelectionChanged = input<(event: any) => void>();
+  onValueChange = input<(event: any) => void>();
 
   currentQuestionOptions = input<{ label: string; value: string }[]>([]);
 

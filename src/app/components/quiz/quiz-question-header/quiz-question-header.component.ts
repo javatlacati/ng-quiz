@@ -1,4 +1,4 @@
-import {Component, ChangeDetectionStrategy, input, inject} from '@angular/core';
+import {Component, ChangeDetectionStrategy, input, inject, computed} from '@angular/core';
 import Question from "../../../model/Question";
 import FillBlankQuestion from "../../../model/FillBlankQuestion";
 import { MatList } from '@angular/material/list';
@@ -15,5 +15,6 @@ export class QuizQuestionHeaderComponent {
 
   currentQuestionAlv = input<Question>(new FillBlankQuestion("Yes"));
   public translateService = inject(TranslateService);
+  public questionStatement = computed(()=>this.currentQuestionAlv()?.display())
 
 }

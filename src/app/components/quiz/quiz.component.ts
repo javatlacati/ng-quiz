@@ -1,4 +1,4 @@
-import {Component, OnInit, signal, computed, inject} from '@angular/core';
+import {Component, OnInit, signal, computed, inject, effect} from '@angular/core';
 import MultipleChoiceQuestion from "../../model/MultipleChoiceQuestion";
 import Question from "../../model/Question";
 import {Router} from "@angular/router";
@@ -23,7 +23,6 @@ export class QuizComponent implements OnInit {
 
   currentQuestionIndex = signal(1)
   currentQuestionAlv = signal<Question>(new FillBlankQuestion("Yes"));
-  selectedAnswers: string[] = [];
 
   modelQuiz = signal({
     multipleChoiceCtrl: '',
@@ -43,31 +42,37 @@ export class QuizComponent implements OnInit {
       let choices: string[] = (this.currentQuestionAlv() as MultipleChoiceQuestion).choices;
       return choices.map((choice, idx) => {
         return {
-          value: idx+"",
+          value: idx + "",
           label: choice
         }
       })
     }
     return []
   })
+  public translateService = inject(TranslateService);
   protected readonly JSON = JSON;
   private questionSubscription = inject(QuestionSubscription);
-  public translateService = inject(TranslateService);
   questionsData = this.questionSubscription.currentSharedQuestions;
   completedQuiz = computed(() => this.questionsData().every((aQuestion) => aQuestion.userAnswer != ''));
-
-  // constructor(
-  //   private activatedroute: ActivatedRoute,
-  // ) {
-  //
-  // }
   private router = inject(Router);
+
+  constructor(
+    //   private activatedroute: ActivatedRoute,
+  ) {
+    effect(() => {
+      console.log("loading shared questions " + JSON.stringify(this.questionSubscription.currentSharedQuestions()))
+      if (this.questionSubscription.currentSharedQuestions().length === 0) {
+        this.router.navigate(['/']);
+      }
+    })
+  }
+
 
   ngOnInit(): void {
     if (this.questionsData().length > 0) {
       this.currentQuestionAlv.set(this.questionsData()[0]);
     }
-    this.handleQuestionChange();
+    this.handleQuestionPaginatorChange();
   }
 
   onFormChange(event?: any): void {
@@ -82,20 +87,21 @@ export class QuizComponent implements OnInit {
     switch (className) {
       case 'MultipleChoiceQuestion':
         console.log("Valor del control multipleChoiceCtrl: " + formValues.multipleChoiceCtrl)
-        question.userAnswer = event+'';
+        question.userAnswer = event + '';
         console.log('userAnswer:', question.userAnswer);
         console.log('Set question.userAnswer to:', event);
         break;
       case 'OneExampleQuestion':
-        question.userAnswer = formValues.exampleCtrl;
+        question.userAnswer = (event?.target as HTMLTextAreaElement).value;
         console.log('Set userAnswer to:', question.userAnswer);
         break;
       case 'MultipleAnswerQuestion':
-        question.userAnswer = event.join(',');
+        question.userAnswer = event?.join(',');
         console.log('Set userAnswer to:', event);
         break;
       case 'FillBlankQuestion':
-        question.userAnswer = formValues.fillBlankCtrl;
+        question.userAnswer = question.userAnswer + (event?.target as HTMLTextAreaElement).value;
+        //question.userAnswer = formValues.fillBlankCtrl;
         console.log('Set userAnswer to:', question.userAnswer);
         break;
     }
@@ -112,16 +118,15 @@ export class QuizComponent implements OnInit {
   }
 
 
-  public handleQuestionChange(event?: PageEvent) {
+  public handleQuestionPaginatorChange(event?: PageEvent) {
+    console.log("handleQuestionPaginatorChange calles with event: " + JSON.stringify(event))
     console.log('completedQuiz: ' + this.completedQuiz())
-    console.log(`this.selectedAnswers=${this.selectedAnswers} deleted`)
-    this.selectedAnswers = []
     this.currentQuestionIndex.set(event?.pageIndex || 0);
     this.currentQuestionAlv.set(this.questionsData()[this.currentQuestionIndex()]);
 
     // Update form values based on the new question's saved answer
     let subtype = this.currentQuestionAlv()?.constructor?.name;
-    console.log("Current question:",JSON.stringify(this.currentQuestionAlv()))
+    console.log("Current question:", JSON.stringify(this.currentQuestionAlv()))
 
     switch (subtype) {
       case 'FillBlankQuestion':

@@ -1,9 +1,9 @@
 <div class="quiz">
   <ng-container>
-    <mat-card appearance="outlined">
+    <mat-card appearance="outlined" style="padding: 2em">
       <app-quiz-question-header [currentQuestionAlv]="currentQuestionAlv()"></app-quiz-question-header>
       <app-quiz-question-form [formRoot]="quizForm" [currentQuestionAlv]="currentQuestionAlv()"
-                              [mulAnswerSelectionChanged]="(event) => onFormChange(event)"
+                              [onValueChange]="(event) => onFormChange(event)"
                               [currentQuestionOptions]="currentQuestionOptions()"
       >
         @if (this.questionsData().length === (this.currentQuestionIndex() + 1 || 0)) {
@@ -14,13 +14,18 @@
       </app-quiz-question-form>
       <mat-paginator [length]="questionsData().length"
                      [pageSize]="1"
-                     (page)="handleQuestionChange($event)"
+                     (page)="handleQuestionPaginatorChange($event)"
                      aria-label="Select question" hidePageSize="true" showFirstLastButtons="true">
       </mat-paginator>
     </mat-card>
-    <mat-card appearance="filled">
+    <mat-card style="padding: 2em" appearance="filled">
       {{ 'quiz.page'|translate }} {{ currentQuestionIndex() }} {{ 'quiz.of'|translate }} {{ questionsData().length }}
-<!--      {{ 'quiz.currentQuestion'|translate }} {{ JSON.stringify(currentQuestionAlv()) }}-->
+      <br />
+      <br />
+      {{ 'quiz.currentQuestion'|translate }} {{ JSON.stringify(currentQuestionAlv()) }}
+      <br />
+      <br />
+      Todas las preguntas: {{ JSON.stringify(questionsData(),null,4) }}
     </mat-card>
   </ng-container>
 </div>

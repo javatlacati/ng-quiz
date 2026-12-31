@@ -1,8 +1,7 @@
 <form [formRoot]="formRoot()">
   @switch (currentQuestionAlv().constructor.name) {
     @case ('MultipleChoiceQuestion') {
-      <!--          (selectionChange)="createItems($event)" [(value)]="laPreguntaActual.userAnswer"-->
-      <mat-select [formField]="formRoot().multipleChoiceCtrl" (valueChange)="mulAnswerSelectionChanged()?.($event)">
+      <mat-select [formField]="formRoot().multipleChoiceCtrl" (valueChange)="onValueChange()?.($event)">
         @for (choice of currentQuestionOptions(); track choice.label) {
           <mat-option
             [value]="choice.value"><span [textContent]="unescape(choice.label)"></span></mat-option>
@@ -13,11 +12,11 @@
     @case ('OneExampleQuestion') {
       <textarea matInput [formField]="formRoot().exampleCtrl"
                 [placeholder]="translateService.instant('quiz.writeExample')"
-                (input)="mulAnswerSelectionChanged()?.($event)"
+                (input)="onValueChange()?.($event)"
       ></textarea>
     }
     @case ('MultipleAnswerQuestion') {
-      <mat-select [formField]="formRoot().multipleAnswerCtrl" multiple (valueChange)="mulAnswerSelectionChanged()?.($event)">
+      <mat-select [formField]="formRoot().multipleAnswerCtrl" multiple (valueChange)="onValueChange()?.($event)">
         @for (choice of currentQuestionOptions(); track choice.label) {
           <mat-option
             [value]="choice.value"><span [textContent]="unescape(choice.label)"></span></mat-option>
@@ -30,7 +29,7 @@
       <mat-form-field appearance="fill">
           <textarea matInput [formField]="formRoot().fillBlankCtrl"
                     [placeholder]="translateService.instant('quiz.writeAnswersInOrder')"
-                    (input)="mulAnswerSelectionChanged()?.($event)"></textarea>
+                    (input)="onValueChange()?.($event)"></textarea>
       </mat-form-field>
     }
     @default {
