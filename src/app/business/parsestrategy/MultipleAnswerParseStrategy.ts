@@ -49,7 +49,7 @@ export class MultipleAnswerParseStrategy implements QuestionParseStrategy{
         correctIndices.push(idx);
       }
     });
-    choiceQuestion.answer = correctIndices.join(' ');
+    choiceQuestion.answer = correctIndices.join(',');
     choiceQuestion.correctAnswers = correctIndices.map(idx => `${idx}`);
     return choiceQuestion;
   }

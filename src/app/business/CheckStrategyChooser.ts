@@ -1,7 +1,6 @@
 import {CheckQuestionStrategy} from "./checkstrategy/CheckQuestionStrategy";
 import {FillBlankCheckStrategy} from "./checkstrategy/FillBlankCheckStrategy";
 import {MultipleChoiceCheckStrategy} from "./checkstrategy/MultipleChoiceCheckStrategy";
-import {MultipleAnswerCheckStrategy} from "./checkstrategy/MultipleAnswerCheckStrategy";
 import {OneExampleCheckStrategy} from "./checkstrategy/OneExampleCheckStrategy";
 import {DefaultCheckStrategy} from "./checkstrategy/DefaultCheckStrategy";
 
@@ -10,7 +9,7 @@ export class CheckStrategyChooser {
     new Map<string, CheckQuestionStrategy>([
       ["FillBlankQuestion", new FillBlankCheckStrategy()],
       ["MultipleChoiceQuestion", new MultipleChoiceCheckStrategy()],
-      ["MultipleAnswerQuestion", new MultipleAnswerCheckStrategy()],
+      ["MultipleAnswerQuestion", new DefaultCheckStrategy()],
       ["OneExampleQuestion", new OneExampleCheckStrategy()]
     ]);
 
