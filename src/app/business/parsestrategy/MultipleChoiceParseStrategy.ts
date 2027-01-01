@@ -10,7 +10,7 @@ export class MultipleChoiceParseStrategy implements QuestionParseStrategy {
     let category = questarray[3];
     let difficulty = questarray[4];
     let questionText = questarray[5]//QuestionParseStrategy.formateaPregunta(questarray[5]);
-    let correctAnswerIdx = ~~questarray[6];
+    let correctAnswerIdx = Number.parseInt(questarray[6]);
     let answersTexts = questarray.slice(7, questarray.length);
     return this.addMultipleChoiceQuestion(vettedness, explanation,
       questionText, correctAnswerIdx, category, difficulty, answersTexts);
@@ -30,13 +30,18 @@ export class MultipleChoiceParseStrategy implements QuestionParseStrategy {
     choiceQuestion.text = questionText;
     choiceQuestion.category = category;
     choiceQuestion.difficulty = DatasetLoader.str2difficulty(difficulty);
-    for (let i = 0; i < answersTexts.length; i++) {
-      let answerText = answersTexts[i];
-      choiceQuestion.setChoice(answerText, i == correctAnswerIdx);
+    //get the correct answer string
+    let correctAnswerText = answersTexts[correctAnswerIdx];
+    const shuffled = this.shuffleChoices(answersTexts);
+    for (let choice of shuffled) {
+      choiceQuestion.setChoice(choice, choice == correctAnswerText);
     }
     // randomize order of choices to make it harder
-    choiceQuestion.shuffleChoices()
     return choiceQuestion
+  }
+
+  shuffleChoices(choices: string[]) {
+    return [...choices].sort(() => Math.random() - 0.5)
   }
 
 }
