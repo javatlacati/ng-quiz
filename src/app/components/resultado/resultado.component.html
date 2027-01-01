@@ -7,12 +7,16 @@
     {{ 'resultado.huboTotalPreguntas'|translate }} {{questionsData().length}} {{ 'resultado.preguntas'|translate }}<br>
     {{ 'resultado.respondidas'|translate }} {{totalCorrect()}} {{ 'resultado.paraCalificacion'|translate }}<br>
     {{ 'resultado.respondidas'|translate }} {{totalIncorrect()}} {{ 'resultado.sinContarParaCalificacion'|translate }}<br>
+
     {{ 'resultado.hubo'|translate }} {{totalVetted()}} {{ 'resultado.preguntasObligatorias'|translate }}<br>
     {{ 'resultado.recibioTotalPuntos'|translate }} {{vettedScore()}} {{ 'resultado.puntosEnEllas'|translate }}<br>
+
     {{ 'resultado.respondidas'|translate }} {{totalCorrectVetted()}} {{ 'resultado.obligatoriasParaCalificacion'|translate }}<br>
     {{ 'resultado.respondidas'|translate }} {{totalIncorrectVetted()}} {{ 'resultado.obligatoriasSinContarParaCalificacion'|translate }}<br>
+
     {{ 'resultado.hubo'|translate }} {{totalTrial()}} {{ 'resultado.preguntasDePrueba'|translate }}<br>
     {{ 'resultado.recibioTotalPuntos'|translate }} {{trialScore()}} {{ 'resultado.puntosEnEllas'|translate }}<br>
+
     {{ 'resultado.respondidas'|translate }} {{totalCorrectTrial()}} {{ 'resultado.paraCalificacion'|translate }}<br>
     {{ 'resultado.respondidas'|translate }} {{totalIncorrectTrial()}} {{ 'resultado.sinContarParaCalificacion'|translate }}<br>
     <div class="text-center">

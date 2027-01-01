@@ -23,21 +23,42 @@ export class QuizComponent implements OnInit {
 
   currentQuestionIndex = signal(1)
   currentQuestionAlv = signal<Question>(new FillBlankQuestion("Yes"));
-  debug=signal(false)
+  debug=signal(true)
 
   modelQuiz = signal({
     multipleChoiceCtrl: '',
     multipleAnswerCtrl: [] as string[],
     exampleCtrl: '',
-    fillBlankCtrl: ''
+    fillBlankCtrl: [] as string[]
   })
 
   quizForm: FieldTree<{
     multipleChoiceCtrl: string;
     multipleAnswerCtrl: string[];
     exampleCtrl: string;
-    fillBlankCtrl: string;
+    fillBlankCtrl: string[];
   }, string | number, "writable"> = form(this.modelQuiz)
+
+  constructor() {
+    effect(() => {
+      const formValues = this.modelQuiz();
+      const question = this.currentQuestionAlv();
+      const className = question.constructor.name;
+
+      if (className === 'FillBlankQuestion') {
+        const blankAnswers = formValues.fillBlankCtrl.join(' ');
+        if (question.userAnswer !== blankAnswers) {
+          question.userAnswer = blankAnswers;
+          console.log('Effect updated userAnswer to:', question.userAnswer);
+
+          const updatedQuestions = [...this.questionsData()];
+          updatedQuestions[this.currentQuestionIndex()] = question;
+          this.questionSubscription.updateSharedQuestions(updatedQuestions);
+        }
+      }
+    });
+  }
+
   currentQuestionOptions = computed(() => {
     if (this.currentQuestionAlv() instanceof MultipleChoiceQuestion || this.currentQuestionAlv() instanceof MultipleAnswerQuestion || this.currentQuestionAlv() instanceof OneExampleQuestion) {
       let choices: string[] = (this.currentQuestionAlv() as MultipleChoiceQuestion).choices;
@@ -92,9 +113,7 @@ export class QuizComponent implements OnInit {
         console.log('Set userAnswer to:', event);
         break;
       case 'FillBlankQuestion':
-        question.userAnswer = (event?.target as HTMLTextAreaElement).value;
-        //question.userAnswer = formValues.fillBlankCtrl;
-        console.log('Set userAnswer to:', question.userAnswer);
+        // Handled by effect to ensure form values are updated first
         break;
     }
 
@@ -122,9 +141,12 @@ export class QuizComponent implements OnInit {
 
     switch (subtype) {
       case 'FillBlankQuestion':
+        const blankCount = (this.currentQuestionAlv() as FillBlankQuestion).getBlankCount();
+        const savedAnswers = this.currentQuestionAlv().userAnswer ? this.currentQuestionAlv().userAnswer.split(' ') : [];
+        const blankArray = Array.from({ length: blankCount }, (_, i) => savedAnswers[i] || '');
         this.modelQuiz.update(m => ({
           ...m,
-          fillBlankCtrl: this.currentQuestionAlv().userAnswer || ''
+          fillBlankCtrl: blankArray
         }));
         break;
       case 'OneExampleQuestion':

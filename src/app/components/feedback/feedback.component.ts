@@ -36,7 +36,6 @@ export class FeedbackComponent implements OnInit {
     switch (subtype) {
       case 'FillBlankQuestion':
 
-        // TODO detectar el número de espacios a llenar requeridos y ponerlo en el texto de la pregunta como inputs
         break;
       case 'MultipleAnswerQuestion':
       case 'OneExampleQuestion':
@@ -55,7 +54,7 @@ export class FeedbackComponent implements OnInit {
   showAnswer(index: string): string {
     if (!index) return '';
 
-    if (this.laPreguntaActual.constructor.name === 'MultipleAnswerQuestion') {
+    if (this.laPreguntaActual.constructor.name === 'MultipleAnswerQuestion' || this.laPreguntaActual.constructor.name === 'MultipleChoiceQuestion') {
       try {
         const indices = JSON.parse(index);
         if (Array.isArray(indices)) {
@@ -72,25 +71,5 @@ export class FeedbackComponent implements OnInit {
     }
     return index;
   }
-
-  // questionChanged() {
-  //   let daQuestion: Question; //= this.$route.params.questions[this.preguntaActual - 1] as unknown as Question;
-  //   let savedAnswer = daQuestion.userAnswer;
-  //   console.log(`saved user answer: ${savedAnswer}`)
-  //   if (savedAnswer === '') {
-  //     this.selectedAnswer = null
-  //   } else {
-  //     let className = daQuestion.constructor.name;
-  //     console.log(`className:${className}`)
-  //     switch (className) {
-  //       case 'MultipleChoiceQuestion':
-  //         let daQuestionElementElement = (daQuestion as MultipleChoiceQuestion).choices[savedAnswer];
-  //         console.log(`saved answer value:${daQuestionElementElement}`)
-  //         console.log(`saved answer value:${daQuestionElementElement}`)
-  //         this.selectedAnswer = {value: ~~savedAnswer, label: daQuestionElementElement}
-  //         break;
-  //     }
-  //   }
-  // }
 
 }

@@ -30,11 +30,7 @@
       }
     }
     @case ('FillBlankQuestion') {
-      <mat-form-field appearance="fill">
-          <textarea matInput [formField]="formRoot().fillBlankCtrl"
-                    [placeholder]="translateService.instant('quiz.writeAnswersInOrder')"
-                    (input)="onValueChange()?.($event)"></textarea>
-      </mat-form-field>
+      <!-- Inputs are rendered inline in the header -->
     }
     @default {
       {{ 'quiz.unrecognizedQuestionType'|translate }}

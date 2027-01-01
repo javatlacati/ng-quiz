@@ -1,4 +1,4 @@
-import {Component, input, inject} from '@angular/core';
+import {Component, input, inject, computed} from '@angular/core';
 import {ReactiveFormsModule} from "@angular/forms";
 import Question from "../../../model/Question";
 import {MatSelect, MatOption} from "@angular/material/select";
@@ -20,7 +20,7 @@ export class QuizQuestionFormComponent {
     multipleChoiceCtrl: string;
     multipleAnswerCtrl: string[];
     exampleCtrl: string;
-    fillBlankCtrl: string;
+    fillBlankCtrl: string[];
   }, string | number, "writable">>();
 
   currentQuestionAlv = input<Question>(new FillBlankQuestion("Yes"));
@@ -34,6 +34,20 @@ export class QuizQuestionFormComponent {
   debug = input(false);
 
   public translateService = inject(TranslateService);
+
+  public fillBlankTextParts = computed(() => {
+    if (this.currentQuestionAlv() instanceof FillBlankQuestion) {
+      return (this.currentQuestionAlv() as FillBlankQuestion).getTextParts();
+    }
+    return [];
+  })
+
+  public fillBlankCount = computed(() => {
+    if (this.currentQuestionAlv() instanceof FillBlankQuestion) {
+      return (this.currentQuestionAlv() as FillBlankQuestion).getBlankCount();
+    }
+    return 0;
+  })
 
   constructor() {
   }

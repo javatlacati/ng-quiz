@@ -2,5 +2,20 @@
   <div class="overline mb-4">{{ 'quiz.category'|translate }} {{ currentQuestionAlv()?.category||'' }}<br/>
     <small>{{ 'quiz.questionType'|translate }} &nbsp; ({{ currentQuestionAlv()?.constructor.name||'' }})</small>
   </div>
-  <div [innerHTML]="questionStatement()"></div>
+  @if (currentQuestionAlv().constructor.name === 'FillBlankQuestion') {
+    <div class="fill-blank-container">
+      @for (part of fillBlankTextParts(); track $index) {
+        <span [innerHTML]="part"></span>
+        @if ($index < fillBlankCount()) {
+          <mat-form-field appearance="fill" style="display: inline-block; margin: 0 4px; width: 100px;">
+            <input matInput [formField]="formRoot().fillBlankCtrl[$index]"
+                   [placeholder]="' '"
+                   (input)="onValueChange()?.($event)">
+          </mat-form-field>
+        }
+      }
+    </div>
+  } @else {
+    <div [innerHTML]="questionStatement()"></div>
+  }
 </mat-list>

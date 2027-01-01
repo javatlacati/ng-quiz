@@ -23,10 +23,16 @@ export default class FillBlankQuestion extends Question {
     }
 
     display(): string {
-      let separatedByBlanks = this.text.split("_+") || '';
-      console.log(JSON.stringify("separatedByBlanks: "+separatedByBlanks))
-      //TODO use reactive forms to insert text areas replacing the ____
       return super.display();
+    }
+
+    getTextParts(): string[] {
+      return this.text.split(/_+/);
+    }
+
+    getBlankCount(): number {
+      const matches = this.text.match(/_+/g);
+      return matches ? matches.length : 0;
     }
 
   delims = "[ ]+";
