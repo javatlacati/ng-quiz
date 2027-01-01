@@ -86,10 +86,9 @@ export class QuizComponent implements OnInit {
   ngOnInit(): void {
     if (this.questionsData().length > 0) {
       this.currentQuestionAlv.set(this.questionsData()[0]);
+    } else {
+      this.router.navigate(['/']);
     }
-    // else{
-    //   this.router.navigate(['/']);
-    // }
     this.handleQuestionPaginatorChange();
   }
 
