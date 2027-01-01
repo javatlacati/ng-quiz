@@ -2,7 +2,7 @@ import MultipleChoiceQuestion from "./MultipleChoiceQuestion";
 
 export default class MultipleAnswerQuestion extends MultipleChoiceQuestion {
 
-  private _correctAnswers: String[];
+  public _correctAnswers: string[];
 
   /**
    * Constructs a choice question with no choices.
@@ -48,53 +48,13 @@ export default class MultipleAnswerQuestion extends MultipleChoiceQuestion {
     return this._correctAnswers;
   }
 
-  set correctAnswers(value: String[]) {
+  public set correctAnswers(value: string[]) {
     this._correctAnswers = value;
   }
 
   checkQuestionProvidingAnswer(answer: string) {
     this.userAnswer = answer;
     return this.checkQuestion();
-  }
-
-  /**
-   *
-   * @return
-   */
-  checkQuestion() {
-
-    let delims = /[ ]+/g;
-    let tokens = super.userAnswer.split(delims);
-
-    let answers = [];
-    answers.push(...tokens);
-
-    let totRightAnswers = this._correctAnswers.length;
-    //let totAnswers = tokens.length;
-    let wrongAnswers = tokens.length;
-    let grade = 0.0;
-
-    for (let answer in answers) {
-      for (let correctAnswer in this._correctAnswers) {
-        if (answer === correctAnswer) {
-          grade += 1.0 / totRightAnswers;
-          wrongAnswers -= 1.0;
-        }
-      }
-    }
-
-    //Deducts points for answers given that were not correct or in excess.
-    grade -= wrongAnswers * (1.0 / totRightAnswers);
-
-    /*
-     * If more answers were wrong/in excess than were right, causing a
-     * negative grade, it is brought back up to 0.
-     */
-    if (grade < 0.0) {
-      grade = 0.0;
-    }
-
-    return grade;
   }
 
   /**

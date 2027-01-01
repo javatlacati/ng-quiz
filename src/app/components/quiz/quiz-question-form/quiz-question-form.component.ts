@@ -4,7 +4,6 @@ import Question from "../../../model/Question";
 import {MatSelect, MatOption} from "@angular/material/select";
 import FillBlankQuestion from "../../../model/FillBlankQuestion";
 import {MatInput} from '@angular/material/input';
-import {MatFormField} from '@angular/material/form-field';
 import {FieldTree, FormField, FormRoot} from "@angular/forms/signals";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 
@@ -12,7 +11,7 @@ import {TranslatePipe, TranslateService} from "@ngx-translate/core";
   selector: 'app-quiz-question-form',
   templateUrl: './quiz-question-form.component.html',
   styleUrls: ['./quiz-question-form.component.scss'],
-  imports: [ReactiveFormsModule, MatSelect, MatOption, MatInput, MatFormField, FormRoot, FormField, TranslatePipe]
+  imports: [ReactiveFormsModule, MatSelect, MatOption, MatInput, FormRoot, FormField, TranslatePipe]
 })
 export class QuizQuestionFormComponent {
 

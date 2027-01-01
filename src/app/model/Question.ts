@@ -1,4 +1,5 @@
 import Difficulty from "./Difficulty";
+import { CheckStrategyChooser } from "./strategies/CheckStrategyChooser";
 
 export default abstract class Question {
   public static VETTED = "vetted";
@@ -112,18 +113,8 @@ export default abstract class Question {
   abstract checkQuestionProvidingAnswer(answer: string): number;
 
   checkQuestion(): number {
-    if (this._userAnswer != '') {
-      if (this.constructor.name === 'FillBlankQuestion') {
-          if (this._userAnswer.toUpperCase() === this._answer) {
-              return 1.0;
-          }
-      }
-      // else {
-      if (this._userAnswer === this._answer) {
-        return 1.0;
-      }
-      // }
-    }
-    return 0.0;
+    return CheckStrategyChooser.getStrategy(this.constructor.name).check(this);
   }
+
+
 }

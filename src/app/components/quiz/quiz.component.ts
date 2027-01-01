@@ -43,6 +43,11 @@ export class QuizComponent implements OnInit {
     effect(() => {
       const formValues = this.modelQuiz();
       const question = this.currentQuestionAlv();
+
+      if (!question) {
+        return;
+      }
+
       const className = question.constructor.name;
 
       if (className === 'FillBlankQuestion') {

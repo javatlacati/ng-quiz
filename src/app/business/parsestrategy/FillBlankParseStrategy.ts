@@ -23,6 +23,7 @@ export class FillBlankParseStrategy implements QuestionParseStrategy {
     fillBlankQuestion.category = category;
     fillBlankQuestion.difficulty = DatasetLoader.str2difficulty(difficulty);
     fillBlankQuestion.answer = blanks.join(' ');
+    fillBlankQuestion._correctAnswers = blanks;
     return fillBlankQuestion;
   }
 

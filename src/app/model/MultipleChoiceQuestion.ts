@@ -59,10 +59,6 @@ export default class MultipleChoiceQuestion extends Question {
     return this.checkQuestion();
   }
 
-  checkQuestion(): number {
-    return this._answer === super.userAnswer ? 1 : 0;
-  }
-
   /**
    * Returns a string with the question text and choices
    *

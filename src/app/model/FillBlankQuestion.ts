@@ -2,7 +2,7 @@ import Question from "./Question";
 
 export default class FillBlankQuestion extends Question {
 
-    _correctAnswers: Array<string>;
+    public _correctAnswers: Array<string>;
 
     constructor(vettedness: string) {
         super(vettedness);
@@ -33,27 +33,6 @@ export default class FillBlankQuestion extends Question {
     getBlankCount(): number {
       const matches = this.text.match(/_+/g);
       return matches ? matches.length : 0;
-    }
-
-  delims = "[ ]+";
-
-    checkQuestion(): number {
-        let tokens = super.userAnswer.split(this.delims);
-
-        let answers = [];
-        answers.push(...tokens);
-
-        let totRightAnswers = this._correctAnswers.length;
-        //final double totAnswers = tokens.length;
-        let grade = 0.0;
-
-        for (let i = 0; i < answers.length; i++) {
-            if (i < this._correctAnswers.length && answers[i] === this._correctAnswers[i]) {
-                grade += 1.0 / totRightAnswers;
-            }
-        }
-
-        return grade;
     }
 
     /**

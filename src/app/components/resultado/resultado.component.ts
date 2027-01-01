@@ -136,20 +136,27 @@ export class ResultadoComponent {
     console.log(`filering incorrect questions from:${JSON.stringify(questions)}`);
     //
     let theQuestions = (questions as any[] as Question[]).map(obj => {
+      let question: Question;
       switch (obj.constructor.name) {
         case 'MultipleChoiceQuestion':
-          return Object.assign(new MultipleChoiceQuestion('vetted'), obj);
+          question = Object.assign(new MultipleChoiceQuestion('vetted'), obj);
+          break;
         case 'FillBlankQuestion':
-          return Object.assign(new FillBlankQuestion('vetted'), obj);
+          question = Object.assign(new FillBlankQuestion('vetted'), obj);
+          break;
         case 'OneExampleQuestion':
-          return Object.assign(new OneExampleQuestion('vetted'), obj);
+          question = Object.assign(new OneExampleQuestion('vetted'), obj);
+          break;
         case 'MultipleAnswerQuestion':
-          return Object.assign(new MultipleAnswerQuestion('vetted'), obj);
+          question = Object.assign(new MultipleAnswerQuestion('vetted'), obj);
+          break;
         case '':
-          return Object.assign(new MultipleAnswerQuestion('vetted'), obj);
+          question = Object.assign(new MultipleAnswerQuestion('vetted'), obj);
+          break;
         default:
           throw new Error('unparseable question type:' + obj.constructor.name + '\n\n' + JSON.stringify(obj));
       }
+      return question;
     });
     console.log(`filering incorrect questions parsed:${JSON.stringify(theQuestions)}`);
     return theQuestions.filter((question) =>
