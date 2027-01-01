@@ -19,7 +19,7 @@ export class MultipleAnswerParseStrategy implements QuestionParseStrategy{
     let questarray: string[] = questionMapArr.slice(0, questionMapArr.length / 2);
     let strAnswerValidities: string[] = questionMapArr.slice(questionMapArr.length / 2);
     let answerValidities: boolean[] = strAnswerValidities.map(
-      (booleanAnswer) => "true".toUpperCase() === booleanAnswer);
+      (booleanAnswer) => "true" === booleanAnswer.toLowerCase());
     return this.createAnswerChoicesMap(questarray, answerValidities);
   }
 
@@ -41,23 +41,16 @@ export class MultipleAnswerParseStrategy implements QuestionParseStrategy{
     choiceQuestion.text = questionText;
     choiceQuestion.category = category;
     choiceQuestion.difficulty = DatasetLoader.str2difficulty(difficulty);
-    // answerChoicesMap.forEach((choice, i) => choiceQuestion.setChoice(choice, i));
     //TODO shuffle choices map
     choiceQuestion.choices = Array.from(answerChoicesMap.keys());
-    choiceQuestion.answer = Array.from(answerChoicesMap.values()).map((value: boolean, idx: number) => {
+    const correctIndices: number[] = [];
+    Array.from(answerChoicesMap.values()).forEach((value: boolean, idx: number) => {
       if (value) {
-        return idx;
-      } else {
-        return -1;
+        correctIndices.push(idx);
       }
-    }).filter((idxs): boolean => idxs > 0).join(' ');
-    choiceQuestion.correctAnswers = Array.from(Array.from(answerChoicesMap.values()).map((value, idx) => {
-      if (value) {
-        return idx;
-      } else {
-        return -1;
-      }
-    }), (theValue) => `${theValue}`).filter((str) => str !== 'undefined');
+    });
+    choiceQuestion.answer = correctIndices.join(' ');
+    choiceQuestion.correctAnswers = correctIndices.map(idx => `${idx}`);
     return choiceQuestion;
   }
 

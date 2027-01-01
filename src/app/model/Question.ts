@@ -1,5 +1,5 @@
 import Difficulty from "./Difficulty";
-import { CheckStrategyChooser } from "./strategies/CheckStrategyChooser";
+import {CheckStrategyChooser} from "../business/CheckStrategyChooser";
 
 export default abstract class Question {
   public static VETTED = "vetted";
